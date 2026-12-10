@@ -6,6 +6,7 @@
 # 2026-09-18 - Brought numpy back here since used in several notebooks
 # 2026-09-22 - Change indentaiton from 3 spaces to 4 using black
 # 2026-10-17 - Added clean-up section at the end
+# 2026-12-10 - Modified describe_parts() by eliminating the parameter model_list_minimum
 # ------------------------------------------------------------------------------------------------------------------
 
 # --------------------------------------------------------------------------------------------------
@@ -552,57 +553,10 @@ def describe(name, decimals=3):
     """Look up description of culture, media, as well as parameters and variables in the model code"""
 
     if name == "culture":
-        print(
-            "Reactor culture CHO-MAb - cell line HB-58 American Culture Collection ATCC"
-        )
-
-    elif name in ["broth", "liquidphase", "liquid-phase" "media"]:
-
-        Xv = model_get("liquidphase.Xv")[0]
-        Xv_description = model_get_variable_description("liquidphase.Xv")
-        Xv_mw = model_get("liquidphase.mw[1]")[0]
-
-        Xd = model_get("liquidphase.Xd")[0]
-        Xd_description = model_get_variable_description("liquidphase.Xd")
-        Xd_mw = model_get("liquidphase.mw[2]")[0]
-
-        Xl = model_get("liquidphase.Xl")[0]
-        Xl_description = model_get_variable_description("liquidphase.Xl")
-        Xl_mw = model_get("liquidphase.mw[3]")[0]
-
-        G = model_get("liquidphase.G")[0]
-        G_description = model_get_variable_description("liquidphase.G")
-        G_mw = model_get("liquidphase.mw[3]")[0]
-
-        Gn = model_get("liquidphase.Gn")[0]
-        Gn_description = model_get_variable_description("liquidphase.Gn")
-        Gn_mw = model_get("liquidphase.mw[4]")[0]
-
-        L = model_get("liquidphase.L")[0]
-        L_description = model_get_variable_description("liquidphase.L")
-        L_mw = model_get("liquidphase.mw[5]")[0]
-
-        N = model_get("liquidphase.N")[0]
-        N_description = model_get_variable_description("liquidphase.N")
-        N_mw = model_get("liquidphase.mw[6]")[0]
-
-        Pr = model_get("liquidphase.Pr")[0]
-        Pr_description = model_get_variable_description("liquidphase.Pr")
-        Pr_mw = model_get("liquidphase.mw[7]")[0]
-
-        print("Reactor broth substances included in the model")
-        print()
-        print(Xv_description, "index = ", Xv, "molecular weight = ", Xv_mw, "Da")
-        print(Xd_description, "  index = ", Xd, "molecular weight = ", Xd_mw, "Da")
-        print(Xl_description, "  index = ", Xl, "molecular weight = ", Xl_mw, "Da")
-        print(G_description, "     index = ", G, "molecular weight = ", G_mw, "Da")
-        print(Gn_description, "   index = ", Gn, "molecular weight = ", Gn_mw, "Da")
-        print(L_description, "     index = ", L, "molecular weight = ", L_mw, "Da")
-        print(N_description, "     index = ", N, "molecular weight = ", N_mw, "Da")
-        print(Pr_description, "     index = ", Pr, "molecular weight = ", Pr_mw, "Da")
+        print("Reactor culture CHO-MAb - cell line HB-58 American Culture Collection ATCC")
 
     elif name in ["parts"]:
-        describe_parts(component_list_minimum)
+        describe_parts()
 
     elif name in ["MSL"]:
         describe_MSL()
@@ -623,8 +577,8 @@ FMU_explore_info()
 #------------------------------------------------------------------------------------------------------------------
 
 del parValue, parLocation, parCheck, keyVariables
-del model_description, fmu_model, fmu_process_diagram
+del fmu_model, fmu_process_diagram, component_list_minimum
 del MSL_usage, MSL_version, BPL_version
-del opts_std, simulationTime, timeDiscreteStates
+del opts_std, simulationTime, time_discrete_states
 del flag_type, flag_vendor
 del lines
